@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Engineer Portfolio - Anthony Derreck</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Data Engineer Design: Structured, Efficient, Data-Focused --- */
+        :root {
+            --de-primary: #0A2463; /* Dark Navy Blue */
+            --de-secondary: #00A8E8; /* Bright Sky Blue */
+            --de-accent: #8ECAE6; /* Light Blue */
+            --de-background: #F4F7F6; /* Off-white */
+            --de-text: #2C3E50; /* Dark Gray */
+            --de-light-text: #607D8B; /* Muted Gray */
+            --de-card-bg: white;
+            --de-shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.7;
+            color: var(--de-text);
+            background: var(--de-background);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--de-secondary);
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: var(--de-primary);
+        }
+
+        /* --- Global Elements --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .section-title {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 2.5em;
+            color: var(--de-primary);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-title::after {
+            content: '>>'; /* Data stream indicator */
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--de-secondary);
+            font-size: 0.8em;
+            font-weight: 700;
+        }
+
+        /* --- Navigation Bar --- */
+        .de-nav {
+            background: var(--de-primary);
+            padding: 18px 0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .de-nav .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .de-nav .logo {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--de-accent);
+        }
+        .de-nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        .de-nav ul li a {
+            margin-left: 30px;
+            font-weight: 600;
+            color: white;
+            font-size: 1em;
+            text-transform: uppercase;
+        }
+        .de-nav ul li a:hover {
+            color: var(--de-secondary);
+        }
+
+        /* --- Header/Hero Section --- */
+        .de-header {
+            background: var(--de-background);
+            padding: 90px 0 50px;
+            text-align: center;
+            border-bottom: 8px solid var(--de-secondary); /* Strong bottom accent */
+            position: relative;
+        }
+
+        .profile-img-container {
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+        .profile-img-container img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 6px solid var(--de-primary); /* Dark navy border */
+            box-shadow: 0 0 0 8px var(--de-accent), 0 8px 20px rgba(0, 0, 0, 0.2); /* Light blue ring + shadow */
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .profile-img-container img:hover {
+            transform: scale(1.03);
+        }
+
+        #dynamicGreeting {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--de-light-text);
+        }
+
+        .de-header h1 {
+            font-family: 'Lato', sans-serif;
+            font-size: 3.5em;
+            color: var(--de-primary);
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+        .de-header h2 {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.6em;
+            font-weight: 400;
+            color: var(--de-secondary);
+            margin-bottom: 35px;
+        }
+        .de-header p {
+            font-size: 1.1em;
+            max-width: 750px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            color: var(--de-light-text);
+        }
+
+        .de-btn {
+            display: inline-block;
+            background: var(--de-primary);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 1.1em;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            transition: background 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 12px var(--de-shadow);
+        }
+        .de-btn:hover {
+            background: var(--de-secondary);
+            color: var(--de-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- Skills Section --- */
+        .de-section {
+            padding: 70px 0;
+            text-align: center;
+        }
+        .de-section.bg-dark {
+            background: var(--de-primary);
+            color: white;
+        }
+        .de-section.bg-dark .section-title {
+            color: white;
+        }
+        .de-section.bg-dark .section-title::after {
+            color: var(--de-accent);
+        }
+
+        .de-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        .de-skill-card {
+            background: var(--de-card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px var(--de-shadow);
+            text-align: center;
+            border-top: 4px solid var(--de-secondary);
+            transition: transform 0.3s ease;
+        }
+        .de-section.bg-dark .de-skill-card {
+            background: var(--de-secondary);
+            color: var(--de-primary);
+            border-top-color: var(--de-accent);
+        }
+        .de-skill-card:hover {
+            transform: translateY(-5px);
+        }
+        .de-skill-card h3 {
+            font-family: 'Roboto Mono', monospace;
+            color: var(--de-primary);
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+        .de-section.bg-dark .de-skill-card h3 {
+             color: var(--de-primary);
+        }
+        .de-skill-card p {
+            font-size: 0.95em;
+            color: var(--de-light-text);
+        }
+        .de-section.bg-dark .de-skill-card p {
+            color: var(--de-primary);
+        }
+
+        /* --- Projects Section --- */
+        .de-projects-section {
+            background: var(--de-background); /* Using a lighter shade of background */
+        }
+        .de-project-card {
+            background: var(--de-card-bg);
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            text-align: left;
+            border-left: 6px solid var(--de-secondary);
+            box-shadow: 0 4px 15px var(--de-shadow);
+            transition: box-shadow 0.3s ease;
+        }
+        .de-project-card:hover {
+             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        .de-project-card h3 {
+            font-family: 'Roboto Mono', monospace;
+            color: var(--de-primary);
+            font-size: 1.7em;
+            margin-bottom: 10px;
+        }
+        .de-project-card p {
+            color: var(--de-light-text);
+            margin-bottom: 20px;
+        }
+        .de-project-links a {
+            padding: 10px 20px;
+            margin-right: 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.9em;
+            background: var(--de-secondary);
+            color: var(--de-primary);
+            text-transform: uppercase;
+        }
+        .de-project-links a:hover {
+            background: var(--de-primary);
+            color: white;
+        }
+
+        /* --- Footer --- */
+        .de-footer {
+            background: var(--de-primary);
+            color: white;
+            text-align: center;
+            padding: 35px 0;
+        }
+        .de-footer .social-links a {
+            color: var(--de-accent);
+            font-size: 1.1em;
+            margin: 0 15px;
+        }
+        .de-footer .social-links a:hover {
+            color: var(--de-secondary);
+        }
+        .de-footer p {
+            margin-top: 20px;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* --- Responsiveness --- */
+        @media (max-width: 768px) {
+            .de-nav .nav-content {
+                flex-direction: column;
+            }
+            .de-nav ul {
+                margin-top: 15px;
+            }
+            .de-header h1 {
+                font-size: 3em;
+            }
+            .de-header h2 {
+                font-size: 1.4em;
+            }
+            .section-title {
+                font-size: 2em;
+            }
+            .de-skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="de-nav">
+        <div class="container nav-content">
+            <div class="logo">ANTHONY_DERRECK</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Stack</a></li>
+                <li><a href="#projects">Pipeline</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="about" class="de-header">
+        <div class="container">
+            <div class="profile-img-container">
+                <img src="https://techorbitjobs.com/wp-content/uploads/2025/10/testimonial-6.webp" alt="Anthony Derreck Profile Picture">
+            </div>
+            
+            <div id="dynamicGreeting"></div>
+            
+            <h1>I'm Anthony Derreck</h1>
+            <h2>Data Engineer | Building Robust ETL/ELT Pipelines</h2>
+            <p>I specialize in designing, constructing, and optimizing high-performance data architectures, ensuring data quality, reliability, and scalability for analytical and machine learning workloads with extensive experience in designing, optimizing, and automating scalable data platforms to
+
+support analytics, machine learning, and enterprise reporting. Skilled in building robust ETL/ELT pipelines, data warehouses, and cloud-
+native data solutions using Python, SQL, Spark, Azure, AWS, and modern orchestration tools. Proven ability to translate business needs
+
+into high-performance data architectures while improving data quality, accelerating insight generation, and enhancing decision-making
+across finance, healthcare, and SaaS environments.</p>
+            <a href="https://drive.google.com/uc?export=download&id=1h_JwSmocaI3vw0S2K0NKI8pZdyIlbkh1" class="de-btn" download>Download Data Resume</a>
+        </div>
+    </header>
+
+    <section id="skills" class="de-section bg-dark">
+        <div class="container">
+            <h2 class="section-title">⚙️ Technology Stack</h2>
+            <div class="de-skills-grid">
+                <div class="de-skill-card">
+                    <h3>Programming</h3>
+                    <p>Python (Pandas, PySpark), SQL (Advanced), Bash</p>
+                </div>
+                <div class="de-skill-card">
+                    <h3>Cloud & Storage</h3>
+                    <p>AWS (S3, Redshift, EMR), GCP (BigQuery, GCS), Azure</p>
+                </div>
+                <div class="de-skill-card">
+                    <h3>Orchestration</h3>
+                    <p>Apache Airflow, Prefect, Cron Jobs</p>
+                </div>
+                <div class="de-skill-card">
+                    <h3>Databases</h3>
+                    <p>PostgreSQL, MySQL, Snowflake, Cassandra, NoSQL</p>
+                </div>
+                <div class="de-skill-card">
+                    <h3>Big Data</h3>
+                    <p>Spark, Kafka, Hadoop, Delta Lake</p>
+                </div>
+                <div class="de-skill-card">
+                    <h3>Tooling</h3>
+                    <p>Docker, Kubernetes, Git, CI/CD</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="de-section de-projects-section">
+        <div class="container">
+            <h2 class="section-title">📦 Data Pipeline Projects</h2>
+
+            <div class="de-project-card">
+                <h3>Scalable Real-Time IoT Data Pipeline (AWS/Kafka)</h3>
+                <p>Designed and deployed an end-to-end  real-time streaming pipeline using Kafka and AWS Kinesis to ingest 1TB of IoT sensor data daily. Transformed data using PySpark on EMR and loaded into Redshift for low-latency analytics.</p>
+                <div class="de-project-links">
+                    <a href="[Link to Architecture Diagram]" target="_blank">View Diagram</a>
+                    <a href="[Link to PySpark Code]" target="_blank">View Code</a>
+                </div>
+            </div>
+
+            <div class="de-project-card">
+                <h3>Airflow Managed Data Warehouse (Snowflake)</h3>
+                <p>Developed a fully automated Airflow DAG to manage daily ETL loads from 5 different source APIs into a Snowflake Data Warehouse. Implemented schema evolution and data quality checks using dbt (data build tool).</p>
+                <div class="de-project-links">
+                    <a href="[Link to Airflow DAGs]" target="_blank">Airflow DAGs</a>
+                    <a href="[Link to dbt Models]" target="_blank">dbt Models</a>
+                </div>
+            </div>
+
+            <div class="de-project-card">
+                <h3>Lakehouse Implementation for Historical Data (Databricks)</h3>
+                <p>Migrated 5 years of legacy database backups into an S3 Data Lake, structured using the Delta Lake format. Built serverless ingestion jobs using AWS Glue/Lambda for ongoing data availability.</p>
+                <div class="de-project-links">
+                    <a href="[Link to Databricks Notebooks]" target="_blank">Notebooks</a>
+                    <a href="[Link to Documentation]" target="_blank">Documentation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer id="contact" class="de-footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="[LinkedIn URL]" target="_blank">LinkedIn</a> | 
+                <a href="[GitHub URL]" target="_blank">GitHub</a> | 
+                <a href="mailto:anthony.derreck@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Anthony Derreck | Data Driven.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const greetingElement = document.getElementById('dynamicGreeting');
+            const date = new Date();
+            const hour = date.getHours();
+            let greeting;
+
+            if (hour < 12) {
+                greeting = 'Good morning!';
+            } else if (hour < 18) {
+                greeting = 'Good afternoon!';
+            } else {
+                greeting = 'Good evening!';
+            }
+
+            if (greetingElement) {
+                greetingElement.textContent = greeting + ' Welcome to my portfolio,';
+            }
+        });
+    </script>
+</body>
+</html>
